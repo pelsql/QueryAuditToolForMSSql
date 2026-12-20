@@ -1,0 +1,62 @@
+{
+  "location": "REGION_AZURE",
+  "kind": "Windows",
+  "properties": {
+    "description": "Collecte JSONL de QueryAuditToolForMSSql via Azure Monitor Agent. Exemple à adapter avant déploiement.",
+    "dataCollectionEndpointId": "/subscriptions/SUBSCRIPTION_ID/resourceGroups/RESOURCE_GROUP/providers/Microsoft.Insights/dataCollectionEndpoints/DCE_NAME",
+    "streamDeclarations": {
+      "Custom-FullAuditJson": {
+        "columns": [
+          { "name": "TimeGenerated", "type": "datetime" },
+          { "name": "Computer", "type": "string" },
+          { "name": "FilePath", "type": "string" },
+          { "name": "SourceId", "type": "string" },
+          { "name": "BatchId", "type": "string" },
+          { "name": "SegmentNumber", "type": "long" },
+          { "name": "SegmentCount", "type": "long" },
+          { "name": "server_principal_name", "type": "string" },
+          { "name": "event_time", "type": "string" },
+          { "name": "Client_net_address", "type": "string" },
+          { "name": "session_id", "type": "int" },
+          { "name": "client_app_name", "type": "string" },
+          { "name": "database_name", "type": "string" },
+          { "name": "statement", "type": "string" },
+          { "name": "FirstEventTimeOfSession", "type": "string" },
+          { "name": "event_sequence", "type": "long" },
+          { "name": "DurMicroSec", "type": "long" },
+          { "name": "cpu_time", "type": "long" },
+          { "name": "logical_reads", "type": "long" },
+          { "name": "writes", "type": "long" },
+          { "name": "row_count", "type": "long" },
+          { "name": "physical_reads", "type": "long" }
+        ]
+      }
+    },
+    "dataSources": {
+      "logFiles": [
+        {
+          "name": "FullAuditJsonFiles",
+          "streams": [ "Custom-FullAuditJson" ],
+          "filePatterns": [ "D:\\AuditExports\\FullAudit_*.jsonl" ],
+          "format": "json"
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "AuditWorkspace",
+          "workspaceResourceId": "/subscriptions/SUBSCRIPTION_ID/resourceGroups/RESOURCE_GROUP/providers/Microsoft.OperationalInsights/workspaces/WORKSPACE_NAME"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": [ "Custom-FullAuditJson" ],
+        "destinations": [ "AuditWorkspace" ],
+        "transformKql": "source | extend TimeGenerated = coalesce(todatetime(event_time), TimeGenerated), SegmentNumber = coalesce(SegmentNumber, tolong(1)), SegmentCount = coalesce(SegmentCount, tolong(1))",
+        "outputStream": "Custom-FullAudit_CL"
+      }
+    ]
+  }
+}

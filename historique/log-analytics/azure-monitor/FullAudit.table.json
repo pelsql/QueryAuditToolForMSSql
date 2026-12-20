@@ -1,0 +1,32 @@
+{
+  "properties": {
+    "plan": "Analytics",
+    "schema": {
+      "name": "FullAudit_CL",
+      "columns": [
+        { "name": "TimeGenerated", "type": "datetime" },
+        { "name": "Computer", "type": "string" },
+        { "name": "FilePath", "type": "string" },
+        { "name": "SourceId", "type": "string" },
+        { "name": "BatchId", "type": "string" },
+        { "name": "SegmentNumber", "type": "long" },
+        { "name": "SegmentCount", "type": "long" },
+        { "name": "server_principal_name", "type": "string" },
+        { "name": "event_time", "type": "string" },
+        { "name": "Client_net_address", "type": "string" },
+        { "name": "session_id", "type": "int" },
+        { "name": "client_app_name", "type": "string" },
+        { "name": "database_name", "type": "string" },
+        { "name": "statement", "type": "string" },
+        { "name": "FirstEventTimeOfSession", "type": "string" },
+        { "name": "event_sequence", "type": "long" },
+        { "name": "DurMicroSec", "type": "long" },
+        { "name": "cpu_time", "type": "long" },
+        { "name": "logical_reads", "type": "long" },
+        { "name": "writes", "type": "long" },
+        { "name": "row_count", "type": "long" },
+        { "name": "physical_reads", "type": "long" }
+      ]
+    }
+  }
+}
